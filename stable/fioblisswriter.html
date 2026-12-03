@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>fioblisswriter package &#8212; fioblisswriter 0.6.0 documentation</title>
+    <title>fioblisswriter package &#8212; fioblisswriter 0.7.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="_static/bootstrap-sphinx.css?v=4468db6d" />
-    <script src="_static/documentation_options.js?v=8fa8b3e9"></script>
+    <script src="_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -36,7 +36,7 @@
         </button>
         <a class="navbar-brand" href="index.html">
           fioblisswriter</a>
-        <span class="navbar-text navbar-version pull-left"><b>0.6</b></span>
+        <span class="navbar-text navbar-version pull-left"><b>0.7</b></span>
       </div>
 
         <div class="collapse navbar-collapse nav-collapse">
@@ -91,6 +91,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#fioblisswriter.FIOFile.create_fio_file"><code class="docutils literal notranslate"><span class="pre">create_fio_file()</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOFile.saving_requested"><code class="docutils literal notranslate"><span class="pre">saving_requested()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-fioblisswriter.Release">fioblisswriter.Release module</a></li>
@@ -101,6 +102,8 @@
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.NextScanTimeout"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.NextScanTimeout</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.PointSleepTime"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.PointSleepTime</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.RedisUrl"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.RedisUrl</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SaveRequestedScansOnly"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.SaveRequestedScansOnly</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SaveScan"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.SaveScan()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.Session"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.Session</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SkipFinalParameters"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.SkipFinalParameters</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SnapshotBlacklist"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.SnapshotBlacklist</span></code></a></li>
@@ -118,9 +121,11 @@
 </li>
 <li><a class="reference internal" href="#module-fioblisswriter.FIOWriterService">fioblisswriter.FIOWriterService module</a><ul>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService"><code class="docutils literal notranslate"><span class="pre">FIOWriterService</span></code></a><ul>
+<li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.MAX_WRITTEN_KEYS"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.MAX_WRITTEN_KEYS</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.errors"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.errors()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.get_status"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.get_status()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.join_scans"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.join_scans()</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.save_scan"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.save_scan()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.start"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.start()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.stop"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.stop()</span></code></a></li>
 </ul>
@@ -128,6 +133,7 @@
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter"><code class="docutils literal notranslate"><span class="pre">ScanWriter</span></code></a><ul>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.error"><code class="docutils literal notranslate"><span class="pre">ScanWriter.error</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.error_lock"><code class="docutils literal notranslate"><span class="pre">ScanWriter.error_lock</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.errors"><code class="docutils literal notranslate"><span class="pre">ScanWriter.errors</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.run"><code class="docutils literal notranslate"><span class="pre">ScanWriter.run()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.running"><code class="docutils literal notranslate"><span class="pre">ScanWriter.running</span></code></a></li>
 </ul>
@@ -192,6 +198,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#fioblisswriter.FIOFile.create_fio_file"><code class="docutils literal notranslate"><span class="pre">create_fio_file()</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOFile.saving_requested"><code class="docutils literal notranslate"><span class="pre">saving_requested()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-fioblisswriter.Release">fioblisswriter.Release module</a></li>
@@ -202,6 +209,8 @@
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.NextScanTimeout"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.NextScanTimeout</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.PointSleepTime"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.PointSleepTime</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.RedisUrl"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.RedisUrl</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SaveRequestedScansOnly"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.SaveRequestedScansOnly</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SaveScan"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.SaveScan()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.Session"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.Session</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SkipFinalParameters"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.SkipFinalParameters</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SnapshotBlacklist"><code class="docutils literal notranslate"><span class="pre">FIOBlissWriter.SnapshotBlacklist</span></code></a></li>
@@ -219,9 +228,11 @@
 </li>
 <li><a class="reference internal" href="#module-fioblisswriter.FIOWriterService">fioblisswriter.FIOWriterService module</a><ul>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService"><code class="docutils literal notranslate"><span class="pre">FIOWriterService</span></code></a><ul>
+<li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.MAX_WRITTEN_KEYS"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.MAX_WRITTEN_KEYS</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.errors"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.errors()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.get_status"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.get_status()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.join_scans"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.join_scans()</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.save_scan"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.save_scan()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.start"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.start()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.stop"><code class="docutils literal notranslate"><span class="pre">FIOWriterService.stop()</span></code></a></li>
 </ul>
@@ -229,6 +240,7 @@
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter"><code class="docutils literal notranslate"><span class="pre">ScanWriter</span></code></a><ul>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.error"><code class="docutils literal notranslate"><span class="pre">ScanWriter.error</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.error_lock"><code class="docutils literal notranslate"><span class="pre">ScanWriter.error_lock</span></code></a></li>
+<li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.errors"><code class="docutils literal notranslate"><span class="pre">ScanWriter.errors</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.run"><code class="docutils literal notranslate"><span class="pre">ScanWriter.run()</span></code></a></li>
 <li><a class="reference internal" href="#fioblisswriter.FIOWriterService.ScanWriter.running"><code class="docutils literal notranslate"><span class="pre">ScanWriter.running</span></code></a></li>
 </ul>
@@ -247,6 +259,7 @@
       <li><a class="reference external" href="index/../../latest/index.html">v:latest</a></li>
       <li><a class="reference external" href="index/../../stable/index.html">v:stable</a></li>
       
+      <li><a class="reference external" href="index/../../v0.7.0/index.html">v0.7.0</a></li>
       <li><a class="reference external" href="index/../../v0.6.0/index.html">v0.6.0</a></li>
       <li><a class="reference external" href="index/../../v0.5.0/index.html">v0.5.0</a></li>
       <li><a class="reference external" href="index/../../v0.4.0/index.html">v0.4.0</a></li>
@@ -359,6 +372,26 @@
 </dl>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="fioblisswriter.FIOFile.saving_requested">
+<span class="sig-prename descclassname"><span class="pre">fioblisswriter.FIOFile.</span></span><span class="sig-name descname"><span class="pre">saving_requested</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scan_info</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/fioblisswriter/FIOFile.html#saving_requested"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fioblisswriter.FIOFile.saving_requested" title="Link to this definition">¶</a></dt>
+<dd><p>checks if the publisher requests saving of the scan</p>
+<p>Scans published with <code class="docutils literal notranslate"><span class="pre">save</span></code> set to false, e.g. Sardana scans with
+disabled NeXus saving, or without <code class="docutils literal notranslate"><span class="pre">filename</span></code> are not saved.
+Scans without <code class="docutils literal notranslate"><span class="pre">save</span></code> are saved if <code class="docutils literal notranslate"><span class="pre">filename</span></code> is given.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scan_info</strong> (<a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#dict" title="(in Python v3.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code></a> &lt;<a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>, <cite>any</cite>&gt;) – blissdata scan info</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the scan should be saved</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 <section id="module-fioblisswriter.Release">
 <span id="fioblisswriter-release-module"></span><h2>fioblisswriter.Release module<a class="headerlink" href="#module-fioblisswriter.Release" title="Link to this heading">¶</a></h2>
@@ -413,6 +446,11 @@ by FIODataWriter</p>
 <li><p>Type:’float’</p></li>
 </ul>
 </dd>
+<dt>SaveRequestedScansOnly</dt><dd><ul>
+<li><p>write only scans requested with the SaveScan command</p></li>
+<li><p>Type:’bool’</p></li>
+</ul>
+</dd>
 </dl>
 </dd>
 </dl>
@@ -446,6 +484,32 @@ by FIODataWriter</p>
 <dt class="sig sig-object py" id="fioblisswriter.FIOBlissWriter.FIOBlissWriter.RedisUrl">
 <span class="sig-name descname"><span class="pre">RedisUrl</span></span><a class="headerlink" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.RedisUrl" title="Link to this definition">¶</a></dt>
 <dd><p>Blissdata redis url</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fioblisswriter.FIOBlissWriter.FIOBlissWriter.SaveRequestedScansOnly">
+<span class="sig-name descname"><span class="pre">SaveRequestedScansOnly</span></span><a class="headerlink" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SaveRequestedScansOnly" title="Link to this definition">¶</a></dt>
+<dd><p>write only scans requested with the SaveScan command, i.e. not all scans of the session</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fioblisswriter.FIOBlissWriter.FIOBlissWriter.SaveScan">
+<span class="sig-name descname"><span class="pre">SaveScan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scan_key</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/fioblisswriter/FIOBlissWriter.html#FIOBlissWriter.SaveScan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fioblisswriter.FIOBlissWriter.FIOBlissWriter.SaveScan" title="Link to this definition">¶</a></dt>
+<dd><dl class="simple">
+<dt>requests writing of the given blissdata scan,</dt><dd><p>e.g. by a Sardana scan saver</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scan_key</strong> (<a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>) – blissdata scan key</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the scan is accepted</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py attribute">
@@ -557,7 +621,7 @@ of the default behaviour does not fullfill the needs.</p>
 <p>Provides the access to a database with NDTS configuration files</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fioblisswriter.FIOWriterService.FIOWriterService">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fioblisswriter.FIOWriterService.</span></span><span class="sig-name descname"><span class="pre">FIOWriterService</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">redis_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_scan_timeout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_final_parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_string_parameter_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshot_blacklist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point_sleep_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datastore</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/fioblisswriter/FIOWriterService.html#FIOWriterService"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fioblisswriter.FIOWriterService.FIOWriterService" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">fioblisswriter.FIOWriterService.</span></span><span class="sig-name descname"><span class="pre">FIOWriterService</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">redis_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_scan_timeout</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_final_parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_string_parameter_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshot_blacklist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point_sleep_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datastore</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requested_scans_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/fioblisswriter/FIOWriterService.html#FIOWriterService"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fioblisswriter.FIOWriterService.FIOWriterService" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3.5/library/functions.html#object" title="(in Python v3.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>constructor</p>
 <dl class="field-list simple">
@@ -575,9 +639,17 @@ of the default behaviour does not fullfill the needs.</p>
 used instead of creating one from <code class="docutils literal notranslate"><span class="pre">redis_url</span></code>.
 It allows injecting a mocked blissdata datastore
 in tests.</p></li>
+<li><p><strong>requested_scans_only</strong> (<a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a>) – write only scans requested with
+<a class="reference internal" href="#fioblisswriter.FIOWriterService.FIOWriterService.save_scan" title="fioblisswriter.FIOWriterService.FIOWriterService.save_scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save_scan()</span></code></a>, i.e. do not write
+the scans of the session</p></li>
 </ul>
 </dd>
 </dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fioblisswriter.FIOWriterService.FIOWriterService.MAX_WRITTEN_KEYS">
+<span class="sig-name descname"><span class="pre">MAX_WRITTEN_KEYS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1000</span></em><a class="headerlink" href="#fioblisswriter.FIOWriterService.FIOWriterService.MAX_WRITTEN_KEYS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="fioblisswriter.FIOWriterService.FIOWriterService.errors">
 <span class="sig-name descname"><span class="pre">errors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/fioblisswriter/FIOWriterService.html#FIOWriterService.errors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fioblisswriter.FIOWriterService.FIOWriterService.errors" title="Link to this definition">¶</a></dt>
@@ -597,6 +669,27 @@ in tests.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>stop</strong> (<a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a>) – stop all scans flag</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fioblisswriter.FIOWriterService.FIOWriterService.save_scan">
+<span class="sig-name descname"><span class="pre">save_scan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/fioblisswriter/FIOWriterService.html#FIOWriterService.save_scan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fioblisswriter.FIOWriterService.FIOWriterService.save_scan" title="Link to this definition">¶</a></dt>
+<dd><p>requests writing of the given scan, e.g. by a Sardana scan saver</p>
+<p>The scan is accepted when it is or will be written. The scan info
+may be complete only when the scan is prepared, so a scan is refused
+only if its current info sets <code class="docutils literal notranslate"><span class="pre">save</span></code> to false. The scan writer
+skips the scan when saving is not requested by the prepared scan.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>) – blissdata scan key</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the scan is accepted</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -644,6 +737,12 @@ in tests.</p></li>
 <dt class="sig sig-object py" id="fioblisswriter.FIOWriterService.ScanWriter.error_lock">
 <span class="sig-name descname"><span class="pre">error_lock</span></span><a class="headerlink" href="#fioblisswriter.FIOWriterService.ScanWriter.error_lock" title="Link to this definition">¶</a></dt>
 <dd><p>(<a class="reference external" href="https://docs.python.org/3.5/library/threading.html#threading.Lock" title="(in Python v3.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">threading.Lock</span></code></a>) threading lock</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fioblisswriter.FIOWriterService.ScanWriter.errors">
+<span class="sig-name descname"><span class="pre">errors</span></span><a class="headerlink" href="#fioblisswriter.FIOWriterService.ScanWriter.errors" title="Link to this definition">¶</a></dt>
+<dd><p>(<code class="xref py py-obj docutils literal notranslate"><span class="pre">list`&lt;:obj:`str</span></code>&gt;) error list</p>
 </dd></dl>
 
 <dl class="py method">

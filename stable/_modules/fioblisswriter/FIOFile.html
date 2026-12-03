@@ -4,10 +4,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fioblisswriter.FIOFile &#8212; fioblisswriter 0.6.0 documentation</title>
+    <title>fioblisswriter.FIOFile &#8212; fioblisswriter 0.7.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="../../_static/bootstrap-sphinx.css?v=4468db6d" />
-    <script src="../../_static/documentation_options.js?v=8fa8b3e9"></script>
+    <script src="../../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -34,7 +34,7 @@
         </button>
         <a class="navbar-brand" href="../../index.html">
           fioblisswriter</a>
-        <span class="navbar-text navbar-version pull-left"><b>0.6</b></span>
+        <span class="navbar-text navbar-version pull-left"><b>0.7</b></span>
       </div>
 
         <div class="collapse navbar-collapse nav-collapse">
@@ -109,6 +109,7 @@
       <li><a class="reference external" href="../../index/../../latest/index.html">v:latest</a></li>
       <li><a class="reference external" href="../../index/../../stable/index.html">v:stable</a></li>
       
+      <li><a class="reference external" href="../../index/../../v0.7.0/index.html">v0.7.0</a></li>
       <li><a class="reference external" href="../../index/../../v0.6.0/index.html">v0.6.0</a></li>
       <li><a class="reference external" href="../../index/../../v0.5.0/index.html">v0.5.0</a></li>
       <li><a class="reference external" href="../../index/../../v0.4.0/index.html">v0.4.0</a></li>
@@ -167,6 +168,26 @@
 
 
 <span class="n">ALLOWED_FIO_SURFIXES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;.fio&quot;</span><span class="p">}</span>
+
+
+<div class="viewcode-block" id="saving_requested">
+<a class="viewcode-back" href="../../fioblisswriter.html#fioblisswriter.FIOFile.saving_requested">[docs]</a>
+<span class="k">def</span> <span class="nf">saving_requested</span><span class="p">(</span><span class="n">scan_info</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot; checks if the publisher requests saving of the scan</span>
+
+<span class="sd">    Scans published with ``save`` set to false, e.g. Sardana scans with</span>
+<span class="sd">    disabled NeXus saving, or without ``filename`` are not saved.</span>
+<span class="sd">    Scans without ``save`` are saved if ``filename`` is given.</span>
+
+<span class="sd">    :param scan_info: blissdata scan info</span>
+<span class="sd">    :type scan_info: :obj:`dict` &lt;:obj:`str`, `any`&gt;</span>
+<span class="sd">    :returns: True if the scan should be saved</span>
+<span class="sd">    :rtype: :obj:`bool`</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="s2">&quot;save&quot;</span> <span class="ow">in</span> <span class="n">scan_info</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">scan_info</span><span class="p">[</span><span class="s2">&quot;save&quot;</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">scan_info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;filename&quot;</span><span class="p">))</span></div>
+
 
 
 <div class="viewcode-block" id="create_fio_file">
