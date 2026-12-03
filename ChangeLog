@@ -1,3 +1,9 @@
+2026-12-03 Jan Kotanski <jankotan@gmail.com>
+	* skip scans with scan.info["save"] false or without filename (#53)
+	* add the SaveScan command and the SaveRequestedScansOnly property, e.g. for the Sardana blisswriter_tango scan saver (#53)
+	* do not write scans twice, keep running scan writers in join_scans and report errors of scan writers (#53)
+	* tagged as v0.7.0
+
 2026-11-24 Jan Kotanski <jankotan@gmail.com>
 	* update URL for HDRI repository (#46)
 	* add support for blissdata 3 (#48)

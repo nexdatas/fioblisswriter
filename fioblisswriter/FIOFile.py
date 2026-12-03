@@ -46,6 +46,23 @@ from blissdata.streams.base import Stream
 ALLOWED_FIO_SURFIXES = {".fio"}
 
 
+def saving_requested(scan_info):
+    """ checks if the publisher requests saving of the scan
+
+    Scans published with ``save`` set to false, e.g. Sardana scans with
+    disabled NeXus saving, or without ``filename`` are not saved.
+    Scans without ``save`` are saved if ``filename`` is given.
+
+    :param scan_info: blissdata scan info
+    :type scan_info: :obj:`dict` <:obj:`str`, `any`>
+    :returns: True if the scan should be saved
+    :rtype: :obj:`bool`
+    """
+    if "save" in scan_info and not scan_info["save"]:
+        return False
+    return bool(scan_info.get("filename"))
+
+
 def create_fio_file(
         scan,
         streams,

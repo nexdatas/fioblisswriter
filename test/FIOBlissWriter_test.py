@@ -137,6 +137,20 @@ class FIOBlissWriterTest(unittest.TestCase):
         dp.Start()
         self.assertEqual(dp.state(), tango.DevState.ON)
 
+    # SaveScan command test
+    # \brief It tests that scans are refused without a running service
+    def test_SaveScan(self):
+        fun = sys._getframe().f_code.co_name
+        print("Run: %s.%s() " % (self.__class__.__name__, fun))
+
+        dp = self._sv.dp
+        # without a reachable redis the writer service fails to start
+        self.__wait_for_errors()
+        self.assertFalse(dp.SaveScan("esrf:scan:unknown"))
+
+        dp.Stop()
+        self.assertFalse(dp.SaveScan("esrf:scan:unknown"))
+
 
 if __name__ == '__main__':
     unittest.main()
