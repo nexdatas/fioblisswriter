@@ -248,13 +248,25 @@ class FIOFile:
                 if isinstance(stream, Hdf5BackedStream):
                     stream = Stream(stream.event_stream)
 
-                self.__cursors[key] = stream.cursor()
+                try:
+                    shape, dtype = self.stream_description(stream)
+                except Exception as e:
+                    # e.g. a stream of a missing blissdata plugin
+                    self._streams.warn(
+                        "FIOFile::prepareChannels() - %s is skipped: %s"
+                        % (key, str(e)))
+                    continue
 
-                shape = list(stream.shape)
+                if len(shape) < 2:
+                    # 2D channels are not written
+                    try:
+                        self.__cursors[key] = stream.cursor()
+                    except Exception as e:
+                        self._streams.warn(
+                            "FIOFile::prepareChannels() - %s is skipped: %s"
+                            % (key, str(e)))
+                        continue
 
-                dtype = str(stream.dtype)
-                if hasattr(dtype, "__name__"):
-                    dtype = str(dtype.__name__)
                 if dtype == "string":
                     dtype = "str"
                 if dtype == 'float64':
@@ -284,6 +296,37 @@ class FIOFile:
         self.__mfile.flush()
         os.fsync(self.__mfile.fileno())
 
+    @classmethod
+    def stream_description(cls, stream):
+        """ provides shape and dtype of stream data
+
+        They are taken from the stream info, which does not need the
+        blissdata plugin of the stream, e.g. of a sardana_ref stream.
+        Scalar and 1D streams have to be readable, i.e. their plugin
+        has to be installed.
+
+        :param stream: blissdata stream
+        :type stream: :class:`blissdata.streams.base.BaseStream`
+        :returns: (shape, dtype)
+        :rtype: (:obj:`list` <:obj:`int`>, :obj:`str`)
+        """
+        try:
+            info = dict(stream.info or {})
+        except Exception:
+            info = {}
+        shape = info.get("shape")
+        dtype = info.get("dtype")
+        if shape is None or len(shape) < 2:
+            # raises an exception for streams of missing plugins
+            shape = stream.shape
+            dtype = stream.dtype
+        if shape is None:
+            shape = []
+        shape = [int(dim) for dim in shape]
+        dtype = getattr(dtype, "name", None) \
+            or getattr(dtype, "__name__", None) or str(dtype)
+        return shape, str(dtype)
+
     def write_scan_points(self):
         """ write step data
         """
@@ -303,7 +346,7 @@ class FIOFile:
         eos = set()
         eose = None
 
-        for ch in self.__cursors.keys():
+        for ch in list(self.__cursors.keys()):
             if ch not in ctnames and ch not in mcanames:
                 continue
             try:
@@ -315,6 +358,13 @@ class FIOFile:
                     "End of stream for ct column {}".format(ch))
                 eos.add(ch)
                 eose = e
+            except Exception as e:
+                self._streams.error(
+                    "FIOFile::write_scan_point() - "
+                    "Error for channel %s: %s" % (ch, repr(e)))
+                # the channel is not read any more
+                self.__cursors.pop(ch)
+                eos.add(ch)
 
             bval = self.__buffer.get(ch, None)
             if ch not in eos:

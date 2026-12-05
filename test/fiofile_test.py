@@ -26,6 +26,13 @@ import time
 import pathlib
 import tempfile
 
+import numpy as np
+
+try:
+    from blissdata.exceptions import EndOfStream
+except ImportError:
+    from blissdata.redis_engine.exceptions import EndOfStream
+
 from fioblisswriter.FIOFile import (
     create_fio_file,
     FIOFile,
@@ -51,6 +58,59 @@ class FakeScan(object):
         self.name = name
         #: (:obj:`dict`) scan streams
         self.streams = {}
+
+
+class FakeView(object):
+
+    def __init__(self, data):
+        self.data = data
+
+    def get_data(self):
+        return self.data
+
+
+class FakeCursor(object):
+
+    def __init__(self, chunks):
+        self.chunks = list(chunks)
+
+    def read(self):
+        if not self.chunks:
+            raise EndOfStream("end")
+        return FakeView(self.chunks.pop(0))
+
+
+# readable blissdata stream replacement
+class FakeStream(object):
+
+    def __init__(self, chunks, dtype="float64", shape=()):
+        self.chunks = chunks
+        self.info = {"dtype": dtype, "shape": list(shape)}
+        self.dtype = np.dtype(dtype)
+        self.shape = tuple(shape)
+
+    def cursor(self):
+        return FakeCursor(self.chunks)
+
+
+# stream of a missing blissdata plugin, e.g. sardana_ref
+class FakeMissingPluginStream(object):
+
+    def __init__(self, info):
+        self.info = info
+        self.cursors = 0
+
+    @property
+    def shape(self):
+        raise Exception("Missing blissdata plugin")
+
+    @property
+    def dtype(self):
+        raise Exception("Missing blissdata plugin")
+
+    def cursor(self):
+        self.cursors += 1
+        return FakeCursor([])
 
 
 # minimal tango-like stream set swallowing log messages
@@ -193,6 +253,75 @@ class FIOFileTest(unittest.TestCase):
             if fpath.exists():
                 os.remove(fpath)
             os.rmdir(tdir)
+
+    # streams of missing plugins test
+    # \brief It tests channels with streams of missing blissdata plugins
+    def test_missing_plugin_streams(self):
+        fun = sys._getframe().f_code.co_name
+        print("Run: %s.%s() " % (self.__class__.__name__, fun))
+
+        tdir = tempfile.mkdtemp()
+        fpath = pathlib.Path(tdir) / "scan.fio"
+        names = ["mot01", "twod", "oned", "unknown", "timestamp"]
+        info = {"title": "T", "user_name": "u", "start_time": "t",
+                "datadesc": {nm: {"label": nm} for nm in names}}
+        scan = FakeScan(info, name="scan")
+        twod = FakeMissingPluginStream(
+            {"dtype": "uint16", "shape": [3, 2], "plugin": "sardana_ref"})
+        scan.streams = {
+            "mot01": FakeStream([np.array([0.5, 1.5])]),
+            "timestamp": FakeStream([np.array([10.0, 11.0])]),
+            # 2D frame references are not written
+            "twod": twod,
+            # 1D and unknown streams cannot be read without their plugins
+            "oned": FakeMissingPluginStream(
+                {"dtype": "float64", "shape": [5],
+                 "plugin": "sardana_ref"}),
+            "unknown": FakeMissingPluginStream({}),
+        }
+        messages = []
+        streams = FakeStreams()
+        streams.warn = lambda msg, *args: messages.append(msg)
+        fiofl = FIOFile(scan, fpath, streams)
+        try:
+            fiofl.create_file_structure()
+            fiofl.write_init_snapshot()
+            fiofl.prepareChannels()
+            with self.assertRaises(EndOfStream):
+                for _ in range(5):
+                    fiofl._FIOFile__last_write_time = 0
+                    fiofl.write_scan_points()
+            fiofl.write_final_snapshot()
+            fiofl.close()
+
+            self.assertEqual(twod.cursors, 0)
+            self.assertEqual(
+                sorted(m.split(" - ")[1].split()[0] for m in messages),
+                ["oned", "unknown"])
+            content = open(str(fpath)).read()
+            self.assertTrue(" Col 1 mot01 DOUBLE" in content)
+            self.assertTrue(" Col 2 timestamp DOUBLE" in content)
+            for nm in ["twod", "oned", "unknown"]:
+                self.assertTrue(" %s " % nm not in content, nm)
+            self.assertTrue(" 0.5 10.0\n" in content)
+            self.assertTrue(" 1.5 11.0\n" in content)
+        finally:
+            if fpath.exists():
+                os.remove(fpath)
+            os.rmdir(tdir)
+
+    def test_stream_description(self):
+        self.assertEqual(
+            FIOFile.stream_description(
+                FakeStream([], dtype="int32", shape=(4,))),
+            ([4], "int32"))
+        self.assertEqual(
+            FIOFile.stream_description(FakeMissingPluginStream(
+                {"dtype": "uint16", "shape": [3, 2]})),
+            ([3, 2], "uint16"))
+        self.myAssertRaise(
+            Exception, FIOFile.stream_description,
+            FakeMissingPluginStream({"dtype": "float64", "shape": []}))
 
     # create_fio_file test
     # \brief It tests the create_fio_file factory function
