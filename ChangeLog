@@ -1,3 +1,7 @@
+2026-12-05 Jan Kotanski <jankotan@gmail.com>
+	* skip channels of streams without blissdata plugins, e.g. sardana_ref, instead of stopping the file, i.e. take shape and dtype from the stream info and create cursors only for written channels (#56)
+	* tagged as v0.7.1
+
 2026-12-03 Jan Kotanski <jankotan@gmail.com>
 	* skip scans with scan.info["save"] false or without filename (#53)
 	* add the SaveScan command and the SaveRequestedScansOnly property, e.g. for the Sardana blisswriter_tango scan saver (#53)
