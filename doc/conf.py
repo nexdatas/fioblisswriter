@@ -259,9 +259,9 @@ if os.getenv("FIOCONFIGSERVER_HIDE_VERSIONS") != 'TRUE':
     html_sidebars['**'].append('versions.html')
 
 html_context = {
-    "current_version": "v0.7.0",
+    "current_version": "v0.7.1",
     "docs_versions": [
-        "v0.7.0",
+        "v0.7.1",
         "v0.6.0",
         "v0.5.0",
         "v0.4.0",
