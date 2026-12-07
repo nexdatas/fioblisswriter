@@ -38,6 +38,11 @@
       <status abstract="false" inherited="false" concrete="true" concreteHere="true"/>
       <DefaultPropValue>0.01</DefaultPropValue>
     </deviceProperties>
+    <deviceProperties name="SaveRequestedScansOnly" description="write only scans requested with the SaveScan command, i.e. not all scans of the session">
+      <type xsi:type="pogoDsl:BooleanType"/>
+      <status abstract="false" inherited="false" concrete="true" concreteHere="true"/>
+      <DefaultPropValue>False</DefaultPropValue>
+    </deviceProperties>
     <commands name="State" description="This command gets the device state (stored in its device_state data member) and returns it to the caller." execMethod="dev_state" displayLevel="OPERATOR" polledPeriod="0">
       <argin description="none">
         <type xsi:type="pogoDsl:VoidType"/>
@@ -71,6 +76,15 @@
       </argin>
       <argout description="">
         <type xsi:type="pogoDsl:VoidType"/>
+      </argout>
+      <status abstract="false" inherited="false" concrete="true" concreteHere="true"/>
+    </commands>
+    <commands name="SaveScan" description="request writing of the given blissdata scan, e.g. by a Sardana scan saver" execMethod="save_scan" displayLevel="OPERATOR" polledPeriod="0" isDynamic="false">
+      <argin description="blissdata scan key">
+        <type xsi:type="pogoDsl:StringType"/>
+      </argin>
+      <argout description="True if the scan is accepted">
+        <type xsi:type="pogoDsl:BooleanType"/>
       </argout>
       <status abstract="false" inherited="false" concrete="true" concreteHere="true"/>
     </commands>
